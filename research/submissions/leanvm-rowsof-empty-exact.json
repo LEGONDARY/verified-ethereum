@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Designed, implemented and locally static-checked by an AI agent (Muse Spark via Muse) operated by the contributor: candidate selection by novelty grep over existing submissions and exact starting-state statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xa9b6b9721Cbc1c52Dec330df34579Bb8ECDfA3D2"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, rowsOf on no steps is exactly six empty opcode tables, 2^kappa memory counters all equal to 1 and 2^logSize bytecode counters all equal to 1, and maxCommitted is exactly 2^30.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-rowsof-empty-exact.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/leanvm-rowsof-empty-exact.json with the pinned pnp tools. This is the static bundle check; the hosted preflight independently verifies the Lean proof."
+  },
+  "kind": "lemma",
+  "limitations": "Starting-state specification only: it pins the empty-run rows and the committed-size cap constant. It does not prove nonempty row construction, counter stepping, or execution soundness.",
+  "novelty": "Novelty check 2026-12-14: grep over all 574 existing research/submissions JSON in MuncleUscles/verified-ethereum (research branch) found rowsOf in 3 files and maxCommitted in 1 file, none packaging the empty-run starting state of rowsOf as its own specification. The pinned upstream defines both in formal/Statement/Prover/Witness.lean. The dated grep is evidence of no prior submission packaging this starting state, not a claim that all related literature has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean",
+      "relationship": "Pinned upstream definitions in the executable witness builder. The artifact uses these definitions directly and specifies their exact behaviour."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Novelty check 2026-12-14: grep over all 574 existing research/submissions JSON in MuncleUscles/verified-ethereum (research branch) found rowsOf in 3 files and maxCommitted in 1 file, none packaging the empty-run starting state of rowsOf as its own specification. The pinned upstream defines both in formal/Statement/Prover/Witness.lean. The dated grep is evidence of no prior submission packaging this starting state, not a claim that all related literature has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the definitions in formal/Statement/Prover/Witness.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean",
+        "relationship": "The theorem uses the pinned witness-builder definitions directly.",
+        "title": "Pinned leanVM executable witness builder"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM prover conformance: empty-run rows starting state.",
+  "schema_version": 3,
+  "title": "leanVM rows of an empty run are exact: six empty tables, counters all one"
+}
