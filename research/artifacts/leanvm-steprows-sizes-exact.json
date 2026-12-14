@@ -1,0 +1,10 @@
+{
+  "dependencies": [],
+  "imports": [
+    "Statement.Prover.Witness",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-! # Step rows size specification for the pinned leanVM prover\n\nUpstream: `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Prover/Witness.lean` (`countReads`, `stepRows`): one\nmore step pushes its row on its opcode table and steps the memory and\nbytecode counters in place. This bundle pins that no array grows: the\ncounter array, the six tables, the memory counters and the bytecode\ncounters all keep their sizes. -/\n\nopen LeanVM.Parameters\nopen LeanVM.Semantics\nopen LeanVM.Extraction\nopen LeanVM.Prover\n\nnamespace StepRowsConformance\n\n/-- `countReads` steps counters in place: the counter array keeps its size. -/\ntheorem countReads_ctr_size (memIdx : Std.HashMap UInt64 \u2115) (\u03ba : \u2115)\n    (addrs : List K) (cs ctr : Array K) :\n    (countReads memIdx \u03ba addrs cs ctr).2.size = ctr.size := by\n  induction addrs generalizing cs ctr with\n  | nil => rfl\n  | cons a rest ih =>\n    cases hg : gLogIn memIdx \u03ba a with\n    | some i =>\n      simp only [countReads, hg]\n      rw [ih]\n      simp [Array.size_modify]\n    | none =>\n      simp only [countReads, hg]\n      exact ih\n\n/-- One step keeps every array size: tables, memory counters and bytecode\ncounters are updated in place, never grown. -/\ntheorem result (memIdx : Std.HashMap UInt64 \u2115) {\u03ba : \u2115} (img : MemoryImage \u03ba)\n    (acc : Rows) (st : Step) :\n    (stepRows memIdx img acc st).tabs.size = acc.tabs.size \u2227\n    (stepRows memIdx img acc st).mem.size = acc.mem.size \u2227\n    (stepRows memIdx img acc st).bc.size = acc.bc.size := by\n  obtain \u27e8tabs, mem, bc\u27e9 := acc\n  simp only [stepRows, Array.size_modify]\n  exact \u27e8rfl, countReads_ctr_size memIdx \u03ba _ _ _, rfl\u27e9\n\nend StepRowsConformance\n",
+  "theorem": "StepRowsConformance.result",
+  "version": 2
+}
