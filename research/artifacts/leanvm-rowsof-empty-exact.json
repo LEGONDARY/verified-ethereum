@@ -1,0 +1,10 @@
+{
+  "dependencies": [],
+  "imports": [
+    "Statement.Prover.Witness",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-! # Empty run rows specification for the pinned leanVM prover\n\nUpstream: `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Prover/Witness.lean` (`rowsOf`, `maxCommitted`): the\nrows of a run start from empty tables and every counter 1, and the\ngreatest committed size the verifier admits is 2^30. This bundle pins\nthe empty-run starting state exactly. -/\n\nopen LeanVM.Parameters\nopen LeanVM.Semantics\nopen LeanVM.Prover\n\nnamespace RowsOfEmptyConformance\n\n/-- With no steps, `rowsOf` is exactly six empty tables, `2^\u03ba` memory\ncounters and `2^logSize` bytecode counters; `maxCommitted` is `2^30`. -/\ntheorem result (memIdx : Std.HashMap UInt64 \u2115) {\u03ba : \u2115} (img : MemoryImage \u03ba)\n    (logSize : \u2115) :\n    (rowsOf memIdx img logSize #[]).tabs = Array.replicate 6 #[] \u2227\n    (rowsOf memIdx img logSize #[]).mem = Array.replicate (2 ^ \u03ba) 1 \u2227\n    (rowsOf memIdx img logSize #[]).bc = Array.replicate (2 ^ logSize) 1 \u2227\n    (rowsOf memIdx img logSize #[]).tabs.size = 6 \u2227\n    maxCommitted = 2 ^ 30 := by\n  refine \u27e8rfl, rfl, rfl, ?_, rfl\u27e9\n  simp [rowsOf]\n\nend RowsOfEmptyConformance\n",
+  "theorem": "RowsOfEmptyConformance.result",
+  "version": 2
+}
