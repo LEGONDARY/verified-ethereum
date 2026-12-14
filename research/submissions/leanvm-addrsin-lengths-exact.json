@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Designed, implemented and locally static-checked by an AI agent (Muse Spark via Muse) operated by the contributor: candidate selection by novelty grep over existing submissions and exact read-address count statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xa9b6b9721Cbc1c52Dec330df34579Bb8ECDfA3D2"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, addrsIn produces at least one read address for every instruction: exactly one for setConstant, exactly three for every other non-keccak opcode, and at least thirteen for keccak.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-addrsin-lengths-exact.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/leanvm-addrsin-lengths-exact.json with the pinned pnp tools. This is the static bundle check; the hosted preflight independently verifies the Lean proof."
+  },
+  "kind": "lemma",
+  "limitations": "Read-address count specification only: it pins how many cells each opcode reads, not which cells, their counter stepping, or execution soundness. For keccak it gives the thirteen-input-cell lower bound, not the exact output-cell count.",
+  "novelty": "Novelty check 2026-12-14: grep over all 574 existing research/submissions JSON in MuncleUscles/verified-ethereum (research branch) found addrsIn in 1 file, and over 535 research/artifacts JSON in 2 files, none packaging the read-address count of addrsIn by opcode as its own specification; a web search for an addrsIn pull request in that repository found none. The pinned upstream defines addrsIn in formal/Statement/Prover/Witness.lean. The dated grep is evidence of no prior submission packaging this count, not a claim that all related literature has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean",
+      "relationship": "Pinned upstream definitions in the executable witness builder. The artifact uses these definitions directly and specifies their exact behaviour."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Novelty check 2026-12-14: grep over all 574 existing research/submissions JSON in MuncleUscles/verified-ethereum (research branch) found addrsIn in 1 file, and over 535 research/artifacts JSON in 2 files, none packaging the read-address count of addrsIn by opcode as its own specification; a web search for an addrsIn pull request in that repository found none. The pinned upstream defines addrsIn in formal/Statement/Prover/Witness.lean. The dated grep is evidence of no prior submission packaging this count, not a claim that all related literature has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the definitions in formal/Statement/Prover/Witness.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Witness.lean",
+        "relationship": "The theorem uses the pinned witness-builder definitions directly.",
+        "title": "Pinned leanVM executable witness builder"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM prover conformance: read-address counts by opcode.",
+  "schema_version": 3,
+  "title": "leanVM read-address counts are exact: one, three, or at least thirteen by opcode"
+}
