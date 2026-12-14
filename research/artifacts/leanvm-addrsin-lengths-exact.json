@@ -1,0 +1,10 @@
+{
+  "dependencies": [],
+  "imports": [
+    "Statement.Prover.Witness",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-! # Read-address count specification for the pinned leanVM prover\n\nUpstream: `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Prover/Witness.lean` (`addrsIn`): the cells an\ninstruction reads, in row order. This bundle pins how many read\naddresses each opcode produces: one for setConstant, three for every\nother non-keccak opcode, and at least thirteen for keccak (its thirteen\ninput cells, plus any output cells it writes). -/\n\nopen LeanVM.Parameters\nopen LeanVM.Semantics\nopen LeanVM.Prover\n\nnamespace AddrsInConformance\n\n/-- Every instruction reads at least one cell; `setConstant` reads\nexactly one, every other non-`keccak` opcode reads exactly three, and\n`keccak` reads at least its thirteen input cells. -/\ntheorem result (memIdx : Std.HashMap UInt64 \u2115) {\u03ba : \u2115}\n    (img : MemoryImage \u03ba) (fp : K) (ins : LeanIsaInstruction) :\n    1 \u2264 (addrsIn memIdx img fp ins).length \u2227\n    (ins.opcode = .setConstant \u2192\n      (addrsIn memIdx img fp ins).length = 1) \u2227\n    (ins.opcode \u2260 .keccak \u2192 ins.opcode \u2260 .setConstant \u2192\n      (addrsIn memIdx img fp ins).length = 3) \u2227\n    (ins.opcode = .keccak \u2192\n      13 \u2264 (addrsIn memIdx img fp ins).length) := by\n  cases ins <;> simp [addrsIn, LeanIsaInstruction.opcode] <;> omega\n\nend AddrsInConformance\n",
+  "theorem": "AddrsInConformance.result",
+  "version": 2
+}
