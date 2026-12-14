@@ -1,0 +1,10 @@
+{
+  "dependencies": [],
+  "imports": [
+    "Statement.Prover.Witness",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-! # Opcode table index specification for the pinned leanVM prover\n\nUpstream: `leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48`,\n`formal/Statement/Prover/Witness.lean` (`opTableIdx`): the table of an\nopcode, in the ensemble's order. This bundle pins that order exactly and\nshows it is a bijection onto the six table slots. -/\n\nopen LeanVM.Parameters\nopen LeanVM.Semantics\nopen LeanVM.Prover\n\nnamespace OpTableIdxConformance\n\n/-- `opTableIdx` is exactly xor=0, mulNative=1, setConstant=2, deref=3,\njump=4, keccak=5; every opcode lands in a slot below 6, distinct opcodes\nland in distinct slots, and every slot below 6 is taken. -/\ntheorem result :\n    opTableIdx .xor = 0 \u2227 opTableIdx .mulNative = 1 \u2227\n    opTableIdx .setConstant = 2 \u2227 opTableIdx .deref = 3 \u2227\n    opTableIdx .jump = 4 \u2227 opTableIdx .keccak = 5 \u2227\n    (\u2200 op : Opcode, opTableIdx op < 6) \u2227\n    Function.Injective opTableIdx \u2227\n    (\u2200 n : \u2115, n < 6 \u2192 \u2203 op : Opcode, opTableIdx op = n) := by\n  refine \u27e8rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_\u27e9\n  \u00b7 intro op\n    cases op <;> decide\n  \u00b7 intro a b h\n    cases a <;> cases b <;> simp [opTableIdx] at h \u22a2\n  \u00b7 intro n hn\n    interval_cases n\n    \u00b7 exact \u27e8.xor, rfl\u27e9\n    \u00b7 exact \u27e8.mulNative, rfl\u27e9\n    \u00b7 exact \u27e8.setConstant, rfl\u27e9\n    \u00b7 exact \u27e8.deref, rfl\u27e9\n    \u00b7 exact \u27e8.jump, rfl\u27e9\n    \u00b7 exact \u27e8.keccak, rfl\u27e9\n\nend OpTableIdxConformance\n",
+  "theorem": "OpTableIdxConformance.result",
+  "version": 2
+}
